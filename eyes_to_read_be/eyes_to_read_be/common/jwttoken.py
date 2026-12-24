@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta
-from jose import JWTError, jwt
+import jwt
 from eyes_to_read_be.common.models import TokenData
 
 
@@ -24,5 +24,5 @@ def verify_token(token: str, credentials_exception):
         if username is None:
             raise credentials_exception
         token_data = TokenData(username=username)
-    except JWTError:
+    except jwt.InvalidTokenError:
         raise credentials_exception

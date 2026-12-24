@@ -1,6 +1,5 @@
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, status
 from eyes_to_read_be.common.jwttoken import verify_token
-from rest_framework import status
 from fastapi.security import OAuth2PasswordBearer
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
